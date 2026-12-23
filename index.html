@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Titkos Karácsonyi Üzenet – Beni &amp; Normi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand-light: #fdf6e3;
+      --sand: #f4e2bc;
+      --gold: #d4a017;
+      --gold-dark: #a67c00;
+      --sea-deep: #0b4f6c;
+      --sea-bright: #1b9aaa;
+      --text-dark: #2c2214;
+      --text-muted: #5c4930;
+      --seal-red: #9e2a2b;
+      --seal-red-dark: #6b1a1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #0b4f6c 0%, #146c8a 42%, #e8c37d 100%);
+      min-height: 100vh;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+    }
+
+    /* ZÁRT BORÍTÉK / PECSÉT NÉZET */
+    .sealed-screen {
+      background: linear-gradient(180deg, #f9ebd0 0%, #edd3a1 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), inset 0 0 30px rgba(212, 160, 23, 0.18);
+      transition: transform 0.6s ease, opacity 0.5s ease;
+    }
+
+    .sealed-screen.breaking {
+      transform: scale(0.94) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .sealed-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      color: var(--sea-deep);
+      margin-bottom: 12px;
+    }
+
+    .sealed-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .seal-btn {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 4px solid #f2cc8f;
+      background: radial-gradient(circle at 32% 30%, #c83e3b 0%, var(--seal-red) 58%, var(--seal-red-dark) 100%);
+      color: #fff6dc;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 12px 26px rgba(107, 26, 27, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulse 2.2s infinite;
+    }
+
+    .seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 16px 32px rgba(107, 26, 27, 0.55);
+    }
+
+    .seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .seal-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 12px 26px rgba(107, 26, 27, 0.45), 0 0 0 0 rgba(212, 160, 23, 0.45); }
+      50% { box-shadow: 0 12px 26px rgba(107, 26, 27, 0.45), 0 0 0 14px rgba(212, 160, 23, 0); }
+    }
+
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    /* FELFEDETT LEVÉL NÉZET */
+    .letter-card {
+      display: none;
+      background: var(--sand-light);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: revealLetter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    @keyframes revealLetter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--sea-deep) 0%, var(--sea-bright) 100%);
+      color: #fff;
+      padding: 28px 24px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      opacity: 0.94;
+      font-weight: 600;
+    }
+
+    .letter-body {
+      padding: 26px 24px 30px;
+    }
+
+    .greeting {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .praise-grid {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .praise-box {
+      background: #fff;
+      border-left: 4px solid var(--sea-bright);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(11, 79, 108, 0.07);
+    }
+
+    .praise-box.gold {
+      border-left-color: var(--gold);
+    }
+
+    .praise-box h3 {
+      font-size: 1.05rem;
+      color: var(--sea-deep);
+      margin-bottom: 4px;
+    }
+
+    .praise-box p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    .reveal-box {
+      background: linear-gradient(135deg, #fff8e7 0%, #f7e4b5 100%);
+      border: 2px dashed var(--gold-dark);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      margin: 22px 0;
+    }
+
+    .reveal-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .destination {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--sea-deep);
+      margin-bottom: 4px;
+    }
+
+    .resort {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #b5651d;
+      margin-bottom: 10px;
+    }
+
+    .dates {
+      display: inline-block;
+      background: var(--sea-deep);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* VISSZASZÁMLÁLÓ */
+    .countdown-wrap {
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .countdown-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: #fff;
+      border: 1px solid #e6d5b2;
+      border-radius: 12px;
+      padding: 10px 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .time-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+      line-height: 1.1;
+    }
+
+    .time-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--sea-bright) 0%, var(--sea-deep) 100%);
+      color: #fff;
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin: 20px 0 18px;
+      box-shadow: 0 10px 22px rgba(11, 79, 108, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(11, 79, 108, 0.36);
+    }
+
+    .signoff {
+      text-align: right;
+      margin-top: 18px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+    }
+
+    .signoff span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. ZÁRT PECSÉTES NÉZET -->
+    <section class="sealed-screen" id="sealedScreen">
+      <div class="eyebrow">Titkos karácsonyi küldetés</div>
+      <h1 class="sealed-title">Beni &amp; Normi<br />titkos levele</h1>
+      <p class="sealed-sub">
+        Sikeresen megtaláltátok és beolvastátok a kódot!<br />
+        Már csak egyetlen mozdulat választ el a meglepetéstől.
+      </p>
+
+      <button class="seal-btn" id="openSealBtn" aria-label="Pecsét feltörése">
+        <span class="seal-icon">☀️</span>
+        <span>PECSÉT</span>
+      </button>
+
+      <div class="tap-hint">Koppints a pecsétre a feltöréshez!</div>
+    </section>
+
+    <!-- 2. FELFEDETT LEVÉL -->
+    <article class="letter-card" id="letterCard">
+      <div class="hero-banner">
+        <div class="hero-badge">🎄 Boldog Karácsonyt! 🐢</div>
+        <h2 class="hero-title">Irány a Vörös-tenger!</h2>
+        <div class="hero-sub">Közös tavaszi kaland vár rátok</div>
+      </div>
+
+      <div class="letter-body">
+        <div class="greeting">Drága Beni és Normi!</div>
+
+        <p>
+          Idén igazán megmutattátok, mennyire ügyesek, szorgalmasak és kitartóak vagytok – ezért a fa alatt most nem egy hétköznapi ajándék várt titeket, hanem egy egész hétnyi napsütés, tenger és kaland!
+        </p>
+
+        <div class="praise-grid">
+          <div class="praise-box">
+            <h3>🏫 Szép munka a suliban!</h3>
+            <p>Mindketten nagyon szépen teljesítettetek idén az iskolában. Látszik, mennyi energiát raktatok a tanulásba – büszkék lehettek magatokra!</p>
+          </div>
+          <div class="praise-box gold">
+            <h3>🤾‍♂️ Beni a pályán is odatette!</h3>
+            <p>Külön pacsi a kézilabdás teljesítményedért, Beni! A kitartásod, a küzdeni akarásod és a sok edzés minden meccsen meglátszik.</p>
+          </div>
+        </div>
+
+        <div class="reveal-box">
+          <div class="reveal-label">A karácsonyi ajándékotok</div>
+          <div class="destination">Egyiptom – Marsa Alam</div>
+          <div class="resort">Sataya Resort ★★★★★</div>
+          <div class="dates">2027. március 20. – március 27. (8 nap / 7 éjszaka)</div>
+        </div>
+
+        <p>
+          Készüljetek: márciusban, amikor itthon még kabátban járunk, mi már a napsütésben leszünk! Medencék, csúszdák, homokos part és a Vörös-tenger csodálatos korallzátonyai várnak – színes halakkal, sőt akár tengeri teknősökkel is találkozhattok.
+        </p>
+
+        <div class="countdown-wrap">
+          <div class="countdown-title">Ennyi idő van még az indulásig</div>
+          <div class="countdown">
+            <div class="time-box">
+              <div class="time-num" id="cdDays">--</div>
+              <div class="time-lbl">nap</div>
+            </div>
+            <div class="time-box">
+              <div class="time-num" id="cdHours">--</div>
+              <div class="time-lbl">óra</div>
+            </div>
+            <div class="time-box">
+              <div class="time-num" id="cdMins">--</div>
+              <div class="time-lbl">perc</div>
+            </div>
+            <div class="time-box">
+              <div class="time-num" id="cdSecs">--</div>
+              <div class="time-lbl">mp</div>
+            </div>
+          </div>
+        </div>
+
+        <a
+          class="cta-btn"
+          href="https://www.classictravel.hu/utazas-megtekintes/sataya-resort/114204a?ht%5B0%5D=114204&df=2027-03-20&dt=2027-03-27&ti=1&pf=1000&pt=15000000&ai%5B0%5D=18&ai%5B1%5D=6&es=0&ac=2&cc=1&ca1=9&uf=6&ut=8&room=973280&oac=2&occ=1&oca1=9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🌴 Nézzétek meg a szállást itt!
+        </a>
+
+        <div class="signoff">
+          Kellemes ünnepeket és jó készülődést,
+          <span>Jézuska ✨</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const sealedScreen = document.getElementById('sealedScreen');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const letterCard = document.getElementById('letterCard');
+
+    openSealBtn.addEventListener('click', () => {
+      sealedScreen.classList.add('breaking');
+      setTimeout(() => {
+        sealedScreen.style.display = 'none';
+        letterCard.classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 450);
+    });
+
+    // Visszaszámláló 2027. március 20. 00:00 (helyi idő)
+    const targetDate = new Date('2027-03-20T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '0';
+        document.getElementById('cdHours').textContent = '0';
+        document.getElementById('cdMins').textContent = '0';
+        document.getElementById('cdSecs').textContent = '0';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = days;
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
+
