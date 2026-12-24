@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Majdnem! – Beni &amp; Normi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --sand-light: #fdf6e3;
+            --sand: #f4e2bc;
+            --gold: #d4a017;
+            --gold-dark: #a67c00;
+            --sea-deep: #0b4f6c;
+            --sea-bright: #1b9aaa;
+            --text-dark: #2c2214;
+            --text-muted: #5c4930;
+            --seal-red: #9e2a2b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, #0b4f6c 0%, #146c8a 42%, #e8c37d 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 14px;
+        }
+        .container { width: 100%; max-width: 560px; }
+        .card {
+            background: var(--sand-light);
+            border: 2px solid var(--gold);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .hero-banner {
+            background: linear-gradient(135deg, var(--sea-deep) 0%, var(--sea-bright) 100%);
+            color: #fff;
+            padding: 28px 24px 24px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .hero-title { font-family: 'Cinzel', serif; font-size: 1.7rem; line-height: 1.25; margin-bottom: 6px; }
+        .hero-sub { font-size: 1.02rem; opacity: 0.94; font-weight: 600; }
+        .card-body { padding: 26px 24px 30px; text-align: center; }
+        .big-emoji { font-size: 3.1rem; line-height: 1.1; margin-bottom: 12px; }
+        .greeting { font-size: 1.22rem; font-weight: 800; color: var(--sea-deep); margin-bottom: 12px; }
+        p { font-size: 1rem; line-height: 1.65; color: var(--text-dark); margin-bottom: 14px; }
+        .joke-box {
+            background: linear-gradient(135deg, #fff8e7 0%, #f7e4b5 100%);
+            border: 2px dashed var(--gold-dark);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin: 20px 0;
+        }
+        .joke-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--seal-red); margin-bottom: 6px; }
+        .joke-text { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); }
+        .hint-box {
+            background: #fff;
+            border-left: 4px solid var(--sea-bright);
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(11, 79, 108, 0.07);
+        }
+        .hint-box p { font-size: 0.95rem; color: var(--text-muted); }
+        .signoff { text-align: right; margin-top: 22px; font-size: 1rem; font-weight: 700; color: var(--sea-deep); }
+        .signoff span { display: block; font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--gold-dark); margin-top: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <article class="card">
+        <div class="hero-banner">
+            <div class="hero-badge">❄️ 3. CSALI KÓD • HÓGOLYÓ-CSAPDA! 🕵️‍♂️</div>
+            <h1 class="hero-title">Kihűlt a nyom!</h1>
+            <div class="hero-sub">Ezt belepte a virtuális hó</div>
+        </div>
+        <div class="card-body">
+            <div class="big-emoji">⛄🎯</div>
+            <div class="greeting">Nem talált, fiúk!</div>
+            <p>
+                Beni, Normi, ezt a kódot a manók hócsatához készítették célpontnak. Sikerült eltalálni, de titok az nincs alatta!
+            </p>
+            <div class="joke-box">
+                <div class="joke-label">A játékmester manó üzenete</div>
+                <p class="joke-text">
+                    „Puff! Egy hógolyó landolt ezen a kódon! Ezzel nem jutsz előrébb, rázd le a havat és keress egy másikat!”
+                </p>
+            </div>
+            <div class="hint-box">
+                <p>
+                    <strong>Nyomozati tipp:</strong> Maradt még bőven kód a papíron. Ne adjátok fel, az igazi valahol vár rátok!
+                </p>
+            </div>
+            <div class="signoff">
+                Kutassatok tovább!
+                <span>Jézuska ✨</span>
+            </div>
+        </div>
+    </article>
+</div>
+</body>
+</html>
